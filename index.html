@@ -1,1509 +1,1920 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Abhishek Choubey – Software Engineer | .Backend & AI</title>
-
-    <meta
-        name="description"
-        content="Abhishek Choubey is a Software Engineer focused on Computer Science, Backend Systems, AI, and Algorithms. Building reliable software that solves real problems."
-    >
-
-    <meta name="author" content="Abhishek Choubey">
-
-    <meta property="og:title" content="Abhishek Choubey – Software Engineer">
-    <meta
-        property="og:description"
-        content="Computer Science graduate and software engineer building backend systems, AI-powered products, and scalable web applications."
-    >
-    <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Abhishek Choubey – Software Engineer">
-    <meta
-        name="twitter:description"
-        content="Computer Science graduate and software engineer building backend systems, AI-powered products, and scalable web applications."
-    >
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #60a5fa;
-            --primary-bg: rgba(37, 99, 235, 0.08);
-            --accent: #eab308;
-            --success: #16a34a;
-            --destructive: #dc2626;
-            --bg: #ffffff;
-            --bg-secondary: #f8fafc;
-            --card-bg: #f1f5f9;
-            --text: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --shadow-card: 0 6px 20px rgba(0,0,0,0.06);
-            --shadow-hover: 0 20px 40px rgba(37,99,235,0.15);
-            --gradient-hero: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            --gradient-accent: linear-gradient(90deg, #2563eb, #60a5fa);
-            --radius: 0.75rem;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        /* ── Progress Bar ── */
-        #progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            background: var(--accent);
-            width: 0%;
-            z-index: 9999;
-            transition: width 0.1s;
-        }
-
-        /* ── Navbar ── */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            transition: all 0.3s;
-            background: transparent;
-        }
-
-        header.scrolled {
-            background: rgba(255,255,255,0.9);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: var(--shadow-card);
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1rem 0;
-        }
-
-        .logo {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 800;
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-
-        .logo-primary {
-            background: var(--gradient-accent);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .logo-secondary {
-            color: var(--text);
-        }
-
-        .nav-links {
-            display: none;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .btn-outline, .btn-solid {
-            display: none;
-            padding: 0.5rem 1.25rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .btn-outline {
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary);
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .btn-solid {
-            background: var(--primary);
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
-        }
-
-        .btn-solid:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(37,99,235,0.4);
-        }
-
-        .hamburger {
-            font-size: 1.5rem;
-            cursor: pointer;
-            background: none;
-            border: none;
-            color: var(--text);
-            padding: 0.5rem;
-        }
-
-        .mobile-menu {
-            display: none;
-            flex-direction: column;
-            gap: 0.75rem;
-            padding: 1rem;
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .mobile-menu.active {
-            display: flex;
-        }
-
-        .mobile-menu a {
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            padding: 0.75rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .mobile-menu a:last-child {
-            border-bottom: none;
-        }
-
-        .mobile-menu a:hover {
-            color: var(--primary);
-        }
-
-        @media (min-width: 900px) {
-            .nav-links { display: flex; }
-            .btn-outline, .btn-solid { display: inline-flex; }
-            .hamburger { display: none; }
-        }
-
-        /* ── HERO ── */
-        #hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
-            background: var(--gradient-hero);
-            padding-top: 4rem;
-        }
-
-        .wave { position: absolute; inset: 0; }
-        .wave span {
-            position: absolute;
-            width: 300vw; height: 300vw;
-            top: 0; left: 50%;
-            transform: translate(-50%, -60%);
-        }
-        .wave span:nth-child(1) { border-radius: 45%; background: rgba(20,20,20,0.9); animation: spin 12s linear infinite; }
-        .wave span:nth-child(2) { border-radius: 40%; background: rgba(20,20,20,0.5); animation: spin 20s linear infinite reverse; }
-        .wave span:nth-child(3) { border-radius: 42%; background: rgba(20,20,20,0.3); animation: spin 30s linear infinite; }
-
-        @keyframes spin {
-            0% { transform: translate(-50%,-60%) rotate(0deg); }
-            100% { transform: translate(-50%,-60%) rotate(360deg); }
-        }
-
-        @media (min-width: 768px) {
-            .wave span { width: 200vh; height: 200vh; }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            color: #fff;
-            max-width: 850px;
-            padding: 0 1rem;
-        }
-
-        .hero-subtitle {
-            font-size: 0.875rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            margin-bottom: 1.25rem;
-            color: var(--accent);
-        }
-
-        .hero-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 1.25rem;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-title span { opacity: 0.9; }
-
-        .hero-desc {
-            font-size: 1.1rem;
-            max-width: 650px;
-            margin: 0 auto 2.5rem;
-            opacity: 0.9;
-            line-height: 1.6;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .hero-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            padding: 0.875rem 2.25rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            width: 100%;
-            max-width: 280px;
-        }
-
-        .hero-btn-primary {
-            background: #ffffff;
-            color: var(--primary-dark);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-        }
-
-        .hero-btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-            background: var(--bg-secondary);
-        }
-
-        .hero-btn-secondary {
-            color: #ffffff;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(8px);
-        }
-
-        .hero-btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.8);
-            transform: translateY(-3px);
-        }
-
-        .stats {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            justify-content: center;
-        }
-
-        .stat {
-            background: rgba(255,255,255,0.1);
-            padding: 1rem 1.5rem;
-            border-radius: 1rem;
-            border: 1px solid rgba(255,255,255,0.2);
-            backdrop-filter: blur(8px);
-        }
-
-        .stat-value {
-            display: block;
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--accent);
-            margin-bottom: 0.25rem;
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            font-weight: 500;
-            opacity: 0.9;
-        }
-
-        .scroll-arrow {
-            display: inline-block;
-            margin-top: 3rem;
-            color: rgba(255,255,255,0.6);
-            animation: bounce 2s infinite;
-            font-size: 1.5rem;
-            text-decoration: none;
-        }
-
-        @keyframes bounce {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(8px); }
-        }
-
-        @media (min-width: 768px) {
-            .hero-title { font-size: 4rem; }
-            .hero-desc { font-size: 1.2rem; }
-            .hero-buttons { 
-                flex-direction: row; 
-                gap: 1.25rem; 
-            }
-            .hero-btn { width: auto; }
-            .stats { flex-direction: row; gap: 1.5rem; }
-            .stat-value { font-size: 2rem; }
-        }
-
-        /* ── Social Links ── */
-        .profiles-section {
-            padding: 2.5rem 0 1rem;
-            text-align: center;
-            background: var(--bg);
-        }
-
-        .profiles-wrapper {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .profile-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--card-bg);
-            color: var(--text);
-            transition: all 0.3s ease;
-            border: 1px solid var(--border);
-        }
-
-        .profile-icon:hover {
-            transform: translateY(-5px) scale(1.05);
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-            box-shadow: 0 10px 20px rgba(37,99,235,0.2);
-        }
-
-        /* ── General Sections ── */
-        .section { padding: 5rem 0; }
-        .section-alt { background: var(--bg-secondary); }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 800;
-            text-align: center;
-            margin-bottom: 1rem;
-            color: var(--text);
-            letter-spacing: -0.5px;
-        }
-
-        .section-lead {
-            max-width: 700px;
-            margin: 0 auto 3rem;
-            color: var(--text-muted);
-            text-align: center;
-            font-size: 1.05rem;
-            line-height: 1.7;
-        }
-
-        @media (min-width: 768px) {
-            .section { padding: 6rem 0; }
-            .section-title { font-size: 2.5rem; }
-        }
-
-        /* ── About ── */
-        .about-grid {
-            display: grid;
-            gap: 3rem;
-        }
-
-        .about-copy p {
-            color: var(--text-muted);
-            margin-bottom: 1.25rem;
-            font-size: 1.05rem;
-        }
-
-        .about-copy strong {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        .about-process {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 2rem;
-            padding: 1.5rem;
-            background: var(--card-bg);
-            border-radius: 1rem;
-            border: 1px solid var(--border);
-        }
-
-        .process-step {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .process-step:not(:last-child)::after {
-            content: '→';
-            color: var(--text-muted);
-        }
-
-        .highlight-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .highlight-card {
-            background: var(--bg);
-            border-radius: 1rem;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-card);
-            padding: 1.5rem;
-        }
-
-        .highlight-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: var(--text);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .highlight-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        @media (min-width: 900px) {
-            .about-grid { grid-template-columns: 3fr 2fr; }
-        }
-
-        /* ── Experience ── */
-        .experience-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .experience-card {
-            background: var(--bg);
-            border-radius: 1rem;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-card);
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .experience-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 4px; height: 100%;
-            background: var(--primary);
-        }
-
-        .experience-header { margin-bottom: 1.25rem; }
-
-        .experience-title {
-            font-size: 1.4rem;
-            margin-bottom: 0.25rem;
-            color: var(--text);
-        }
-
-        .experience-company {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .experience-summary {
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-
-        .project-sub-section {
-            background: var(--card-bg);
-            padding: 1.25rem;
-            border-radius: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-sub-section h4 {
-            font-size: 1.05rem;
-            margin-bottom: 0.5rem;
-            color: var(--text);
-        }
-
-        .project-sub-section p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 0.75rem;
-        }
-
-        .tags-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tag {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        /* ── Projects ── */
-        .projects-grid {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .project-card {
-            background: var(--bg);
-            border-radius: 1rem;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-card);
-            padding: 1.75rem;
-            transition: all 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            box-shadow: var(--shadow-hover);
-            transform: translateY(-4px);
-            border-color: var(--primary-light);
-        }
-
-        .project-meta {
-            font-size: 0.75rem;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-        }
-
-        .project-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .project-card > p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .project-focus {
-            margin-top: auto;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .project-focus h4 {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text);
-            margin-bottom: 0.5rem;
-        }
-
-        .project-focus ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-focus ul li {
-            background: var(--card-bg);
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            padding: 0.2rem 0.6rem;
-            border-radius: 4px;
-        }
-
-        .project-demo-text {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-style: italic;
-            margin-bottom: 1rem;
-            background: rgba(37, 99, 235, 0.05);
-            padding: 0.75rem;
-            border-left: 3px solid var(--primary);
-            border-radius: 0 4px 4px 0;
-        }
-
-        .project-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .project-links a {
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .link-github { color: var(--text); }
-        .link-github:hover { color: var(--primary); }
-        .link-live { color: var(--primary); }
-        .link-live:hover { color: var(--primary-dark); }
-
-        @media (min-width: 768px) {
-            .projects-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (min-width: 1024px) {
-            .projects-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-
-        /* ── Skills & Philosophy ── */
-        .skills-grid {
-            display: grid;
-            gap: 1.25rem;
-        }
-
-        .skill-card {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            box-shadow: var(--shadow-card);
-        }
-
-        .skill-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.75rem;
-            color: var(--text);
-        }
-
-        .skill-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        @media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 1024px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
-
-        /* ── Problem Solving / Proof ── */
-        .proof-grid {
-            display: grid;
-            gap: 1.25rem;
-            margin-bottom: 2rem;
-        }
-
-        .proof-card {
-            text-align: center;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 2rem 1.5rem;
-            box-shadow: var(--shadow-card);
-        }
-
-        .proof-value {
-            color: var(--primary);
-            font-size: 2.25rem;
-            font-weight: 900;
-            margin-bottom: 0.5rem;
-            line-height: 1;
-        }
-
-        .proof-label {
-            color: var(--text);
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .proof-desc {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        @media (min-width: 768px) { .proof-grid { grid-template-columns: repeat(3, 1fr); } }
-
-        /* ── Education / Philosophy ── */
-        .simple-grid {
-            display: grid;
-            gap: 1.25rem;
-        }
-
-        .simple-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.75rem;
-            box-shadow: var(--shadow-card);
-        }
-
-        .simple-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .simple-card p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        .simple-card strong {
-            display: block;
-            margin-bottom: 0.25rem;
-            color: var(--primary);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        @media (min-width: 768px) { .simple-grid { grid-template-columns: repeat(2, 1fr); } }
-
-        /* ── Contact ── */
-        .contact-box {
-            max-width: 760px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .contact-box p {
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto 2rem;
-            font-size: 1.1rem;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .contact-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--text);
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-            box-shadow: var(--shadow-card);
-        }
-
-        .contact-link:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        /* ── Footer ── */
-        footer {
-            position: relative;
-            background: var(--gradient-hero);
-            color: #fff;
-            padding: 4rem 0 2rem;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 4px;
-            background: linear-gradient(to right, #dc2626, #eab308, #16a34a, #2563eb);
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-            text-align: center;
-        }
-
-        .footer-nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.5rem;
-        }
-
-        .footer-nav a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            opacity: 0.8;
-            transition: opacity 0.2s;
-        }
-
-        .footer-nav a:hover { opacity: 1; }
-
-        .copyright {
-            font-size: 0.85rem;
-            opacity: 0.7;
-            margin-top: 1rem;
-        }
-
-        /* ── Animations ── */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .fade-in { transition: none; opacity: 1; transform: none; }
-            .wave span, .scroll-arrow { animation: none !important; }
-        }
-    </style>
-</head>
-
-<body>
-
-<div id="progress-bar"></div>
-
-<!-- Navbar -->
-<header id="navbar">
-    <div class="container">
-        <nav>
-            <a href="#" class="logo">
-                <span class="logo-primary">Abhishek</span>
-                <span class="logo-secondary"> Choubey</span>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#philosophy">Philosophy</a></li>
-            </ul>
-
-            <div class="nav-actions">
-                <a href="https://github.com/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="btn-outline">
-                    GitHub
-                </a>
-                <a href="#contact" class="btn-solid">
-                    Contact
-                </a>
-                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
-                    ☰
-                </button>
-            </div>
-        </nav>
-    </div>
-
-    <div class="mobile-menu" id="mobile-menu">
-        <a href="#about" onclick="closeMobileMenu()">About</a>
-        <a href="#experience" onclick="closeMobileMenu()">Experience</a>
-        <a href="#projects" onclick="closeMobileMenu()">Projects</a>
-        <a href="#skills" onclick="closeMobileMenu()">Skills</a>
-        <a href="#philosophy" onclick="closeMobileMenu()">Philosophy</a>
-        <a href="#contact" onclick="closeMobileMenu()">Contact</a>
-    </div>
-</header>
-
-<!-- HERO -->
-<section id="hero">
-    <div class="wave">
-        <span></span><span></span><span></span>
-    </div>
-
-    <div class="hero-content">
-        <p class="hero-subtitle fade-in">
-            Software Engineer • Backend • AI
-        </p>
-
-        <h1 class="hero-title fade-in">
-            Building reliable backend systems<br>
-            <span>& AI-powered products.</span>
-        </h1>
-
-        <p class="hero-desc fade-in">
-            I’m a Computer Science graduate focused on writing clean code, designing scalable architectures, and solving real-world problems from the ground up.
-        </p>
-
-        <div class="hero-buttons fade-in">
-            <a href="#projects" class="hero-btn hero-btn-primary">
-                View Projects
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-            <a href="https://github.com/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.55-3.87-1.55-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.05 1.8 2.75 1.28 3.42.98.1-.76.41-1.28.74-1.58-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.5.11-3.13 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.63.23 2.83.11 3.13.75.8 1.2 1.84 1.2 3.1 0 4.43-2.69 5.4-5.25 5.68.42.36.8 1.1.8 2.22v3.3c0 .3.21.66.8.55 4.56-1.53 7.85-5.85 7.85-10.95C23.5 5.74 18.27.5 12 .5z"/></svg>
-                GitHub
-            </a>
-        </div>
-
-        <div class="stats fade-in">
-            <div class="stat">
-                <span class="stat-value">6+</span>
-                <span class="stat-label">Engineering Projects</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value">350+</span>
-                <span class="stat-label">DSA Problems Solved</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value">B.Tech</span>
-                <span class="stat-label">Computer Science Eng.</span>
-            </div>
-        </div>
-
-        <a href="#about" class="scroll-arrow" aria-label="Scroll to About">↓</a>
-    </div>
-</section>
-
-<!-- Social -->
-<section class="profiles-section">
-    <div class="container">
-        <div class="profiles-wrapper fade-in">
-            <a href="https://github.com/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="profile-icon" title="GitHub" aria-label="GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.55-3.87-1.55-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.05 1.8 2.75 1.28 3.42.98.1-.76.41-1.28.74-1.58-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.5.11-3.13 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.63.23 2.83.11 3.13.75.8 1.2 1.84 1.2 3.1 0 4.43-2.69 5.4-5.25 5.68.42.36.8 1.1.8 2.22v3.3c0 .3.21.66.8.55 4.56-1.53 7.85-5.85 7.85-10.95C23.5 5.74 18.27.5 12 .5z"/></svg>
-            </a>
-            <a href="https://linkedin.com/in/abhishek-choubey" target="_blank" rel="noopener noreferrer" class="profile-icon" title="LinkedIn" aria-label="LinkedIn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 5 3.87 6.1 2.49 6.1 1.11 6.1 0 5 0 3.5 0 2 1.11.9 2.49.9c1.38 0 2.49 1.1 2.49 2.6zM.5 8h4v16h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.76-2.2 4.02 0 4.76 2.65 4.76 6.1V24h-4v-7.5c0-1.8-.03-4.1-2.5-4.1-2.5 0-2.9 2-2.9 4V24h-4V8z"/></svg>
-            </a>
-            <a href="mailto:abhishekchoubey312@gmail.com" class="profile-icon" title="Email" aria-label="Email">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- About -->
-<section id="about" class="section section-alt">
-    <div class="container">
-        <h2 class="section-title fade-in">About Me</h2>
-        <p class="section-lead fade-in">My journey into software engineering has been unconventional.</p>
-
-        <div class="about-grid">
-            <div class="about-copy fade-in">
-                <p>
-                    I began with a Diploma in Civil Engineering before pursuing a B.Tech in Computer Science & Engineering. That transition wasn't accidental — I chose to move toward technology because I wanted to work with programming, systems, and problem-solving.
-                </p>
-                <p>
-                    Since then, I have worked on real-world web products and digital platforms, while building my own projects and continuously developing my software engineering fundamentals.
-                </p>
-                <p>
-                    <strong>I don't measure my progress by how many frameworks I can list.</strong> I focus on the core engineering lifecycle.
-                </p>
-
-                <div class="about-process">
-                    <span class="process-step">Understanding</span>
-                    <span class="process-step">Building</span>
-                    <span class="process-step">Testing</span>
-                    <span class="process-step">Debugging</span>
-                    <span class="process-step">Measuring</span>
-                    <span class="process-step">Improving</span>
-                </div>
-            </div>
-
-            <div class="highlight-stack fade-in">
-                <div class="highlight-card">
-                    <div class="highlight-title">Languages & Core</div>
-                    <div class="highlight-desc">Python · JavaScript / TypeScript · SQL · Object-Oriented Programming · DSA</div>
-                </div>
-                <div class="highlight-card">
-                    <div class="highlight-title">Backend & Systems</div>
-                    <div class="highlight-desc">FastAPI · REST APIs · PostgreSQL · Redis · Background Processing · Concurrency</div>
-                </div>
-                <div class="highlight-card">
-                    <div class="highlight-title">AI & Applications</div>
-                    <div class="highlight-desc">LLM APIs · AI Integration · Prompt Engineering · Automated Workflows</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Experience -->
-<section id="experience" class="section">
-    <div class="container">
-        <h2 class="section-title fade-in">Experience</h2>
-        <p class="section-lead fade-in">Working on production-oriented digital products, platforms, and AI tools.</p>
-
-        <div class="experience-grid">
-            <!-- Job 1 -->
-            <div class="experience-card fade-in">
-                <div class="experience-header">
-                    <h3 class="experience-title">Software Engineer</h3>
-                    <div class="experience-company">Corporality Global</div>
-                </div>
-                <p class="experience-summary">
-                    I worked on real-world software and digital products, contributing to website development, product interfaces, and technical implementation.
-                </p>
-
-                <div class="project-sub-section">
-                    <h4>Corporality Media</h4>
-                    <p>Worked on the development and implementation of an AI-first digital agency platform covering website development, SEO, and AI-powered services.</p>
-                    <div class="tags-list">
-                        <span class="tag">Frontend Implementation</span>
-                        <span class="tag">Responsive UI/UX</span>
-                        <span class="tag">Technical Integrations</span>
-                        <span class="tag">Production Deployment</span>
-                    </div>
-                </div>
-
-                <div class="project-sub-section">
-                    <h4>Brevix</h4>
-                    <p>Contributed to the development of a growth-intelligence platform combining smart links, QR codes, analytics, attribution, and automation.</p>
-                    <div class="tags-list">
-                        <span class="tag">Product Interfaces</span>
-                        <span class="tag">Web App Development</span>
-                        <span class="tag">Analytics-Oriented UI</span>
-                    </div>
-                </div>
-            </div>
-
-<!-- Projects -->
-<section id="projects" class="section section-alt">
-    <div class="container">
-        <h2 class="section-title fade-in">Engineering Projects</h2>
-        <p class="section-lead fade-in">
-            Developed specifically to strengthen my software engineering capabilities and demonstrate practical understanding of computer science concepts.
-        </p>
-
-        <div class="projects-grid">
-            <!-- Project 1 -->
-            <article class="project-card fade-in">
-                <div class="project-meta">01 — Distributed Systems</div>
-                <h3>TASKFLOW</h3>
-                <p>A backend system designed to process asynchronous jobs using queues and multiple workers.</p>
-                <div class="project-focus">
-                    <h4>Engineering Focus</h4>
-                    <ul>
-                        <li>Job queues</li><li>Concurrency</li><li>Retry mechanisms</li><li>Priority scheduling</li><li>Redis</li><li>Docker</li>
-                    </ul>
-                </div>
-                <div class="project-demo-text">
-                    Demonstrates how reliable backend systems process large numbers of tasks while handling failures and concurrent workloads.
-                </div>
-                <div class="project-links">
-                    <a href="#" class="link-github">GitHub ↗</a>
-                    <a href="#" class="link-live">Live Demo ↗</a>
-                    <a href="#" class="link-live">Architecture ↗</a>
-                </div>
-            </article>
-
-            <!-- Project 2 -->
-            <article class="project-card fade-in">
-                <div class="project-meta">02 — Data Structures</div>
-                <h3>MINISEARCH</h3>
-                <p>A search engine built to understand how documents are indexed, retrieved and ranked.</p>
-                <div class="project-focus">
-                    <h4>Engineering Focus</h4>
-                    <ul>
-                        <li>Inverted indexes</li><li>Tokenization</li><li>Ranking</li><li>Text processing</li><li>Caching</li><li>Search analytics</li>
-                    </ul>
-                </div>
-                <div class="project-demo-text">
-                    Demonstrates how data structures and algorithms can be applied to build efficient information-retrieval systems.
-                </div>
-                <div class="project-links">
-                    <a href="#" class="link-github">GitHub ↗</a>
-                    <a href="#" class="link-live">Live Demo ↗</a>
-                    <a href="#" class="link-live">Architecture ↗</a>
-                </div>
-            </article>
-
-            <!-- Project 3 -->
-            <article class="project-card fade-in">
-                <div class="project-meta">03 — AI Integration</div>
-                <h3>CODELENS</h3>
-                <p>A developer tool that analyzes source code to identify potential bugs, complexity issues, and improvements.</p>
-                <div class="project-focus">
-                    <h4>Engineering Focus</h4>
-                    <ul>
-                        <li>ASTs</li><li>Static analysis</li><li>AI-assisted analysis</li><li>GitHub integration</li><li>Background processing</li>
-                    </ul>
-                </div>
-                <div class="project-demo-text">
-                    Demonstrates how AI can be combined with traditional software engineering techniques to create useful tools.
-                </div>
-                <div class="project-links">
-                    <a href="#" class="link-github">GitHub ↗</a>
-                    <a href="#" class="link-live">Live Demo ↗</a>
-                    <a href="#" class="link-live">Architecture ↗</a>
-                </div>
-            </article>
-
-            <!-- Project 4 -->
-            <article class="project-card fade-in">
-                <div class="project-meta">04 — System Design</div>
-                <h3>URLSCALE</h3>
-                <p>A production-style high-performance URL shortening platform to explore scalability and database performance.</p>
-                <div class="project-focus">
-                    <h4>Engineering Focus</h4>
-                    <ul>
-                        <li>Hashing</li><li>Redis caching</li><li>PostgreSQL</li><li>Rate limiting</li><li>Database indexing</li><li>Horizontal scaling</li>
-                    </ul>
-                </div>
-                <div class="project-demo-text">
-                    Demonstrates how a seemingly simple product can become a systems-engineering problem at scale.
-                </div>
-                <div class="project-links">
-                    <a href="#" class="link-github">GitHub ↗</a>
-                    <a href="#" class="link-live">Live Demo ↗</a>
-                    <a href="#" class="link-live">Architecture ↗</a>
-                </div>
-            </article>
-
-            <!-- Project 5 -->
-            <article class="project-card fade-in">
-                <div class="project-meta">05 — Event-Driven Architecture</div>
-                <h3>REALTIME</h3>
-                <p>A real-time communication and collaboration system designed to explore event-driven architecture.</p>
-                <div class="project-focus">
-                    <h4>Engineering Focus</h4>
-                    <ul>
-                        <li>WebSockets</li><li>Real-time events</li><li>Presence</li><li>Message delivery</li><li>Connection management</li>
-                    </ul>
-                </div>
-                <div class="project-demo-text">
-                    Demonstrates how real-time systems maintain state and communicate efficiently with many connected clients.
-                </div>
-                <div class="project-links">
-                    <a href="#" class="link-github">GitHub ↗</a>
-                    <a href="#" class="link-live">Live Demo ↗</a>
-                    <a href="#" class="link-live">Architecture ↗</a>
-                </div>
-            </article>
-
-            <!-- Project 6 -->
-            <article class="project-card fade-in">
-                <div class="project-meta">06 — NLP & APIs</div>
-                <h3>CAREERGRAPH</h3>
-                <p>An AI-powered platform that analyzes job descriptions and resumes to identify skill gaps and generate learning paths.</p>
-                <div class="project-focus">
-                    <h4>Engineering Focus</h4>
-                    <ul>
-                        <li>NLP</li><li>AI APIs</li><li>Skill extraction</li><li>Backend APIs</li><li>Authentication</li>
-                    </ul>
-                </div>
-                <div class="project-demo-text">
-                    Demonstrates how AI can be integrated into a complete software product with real data, APIs, and workflows.
-                </div>
-                <div class="project-links">
-                    <a href="#" class="link-github">GitHub ↗</a>
-                    <a href="#" class="link-live">Live Demo ↗</a>
-                    <a href="#" class="link-live">Architecture ↗</a>
-                </div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<!-- Skills -->
-<section id="skills" class="section">
-    <div class="container">
-        <h2 class="section-title fade-in">Technical Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-card fade-in">
-                <h3>Programming</h3>
-                <p>Python · JavaScript / TypeScript · SQL</p>
-            </div>
-            <div class="skill-card fade-in">
-                <h3>Computer Science</h3>
-                <p>Data Structures & Algorithms · OOP · Database Systems · OS · Computer Networks · Concurrency · System Design</p>
-            </div>
-            <div class="skill-card fade-in">
-                <h3>Backend</h3>
-                <p>FastAPI · REST APIs · PostgreSQL · Redis · Authentication · Background Processing</p>
-            </div>
-            <div class="skill-card fade-in">
-                <h3>Frontend</h3>
-                <p>React · Next.js · HTML · CSS</p>
-            </div>
-            <div class="skill-card fade-in">
-                <h3>Engineering</h3>
-                <p>Git · GitHub · Docker · Testing · CI/CD · Cloud Deployment</p>
-            </div>
-            <div class="skill-card fade-in">
-                <h3>AI Integration</h3>
-                <p>LLM APIs · AI Automation · Prompt Engineering · AI-powered Applications</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Problem Solving & Philosophy -->
-<section id="philosophy" class="section section-alt">
-    <div class="container">
-        <h2 class="section-title fade-in">Problem Solving & Philosophy</h2>
-        <p class="section-lead fade-in">
-            I believe good software engineering starts with strong fundamentals.<br>
-            <strong>Understand → Break Down → Design → Implement → Test → Analyze → Optimize</strong>
-        </p>
-
-        <div class="proof-grid">
-            <div class="proof-card fade-in">
-                <div class="proof-value">350+</div>
-                <div class="proof-label">DSA Problems Solved</div>
-                <div class="proof-desc">Focusing on efficiency and why solutions work.</div>
-            </div>
-            <div class="proof-card fade-in">
-                <div class="proof-value">Data</div>
-                <div class="proof-label">Core Structures</div>
-                <div class="proof-desc">Arrays, Hashing, Strings, Linked Lists, Stacks, Queues, Trees, Heaps, Graphs.</div>
-            </div>
-            <div class="proof-card fade-in">
-                <div class="proof-value">Algos</div>
-                <div class="proof-label">Techniques</div>
-                <div class="proof-desc">Two Pointers, Sliding Window, Binary Search, Recursion, DP, Graph Algorithms.</div>
-            </div>
-        </div>
-
-        <div class="simple-grid">
-            <div class="simple-card fade-in">
-                <strong>Philosophy</strong>
-                <h3>Fundamentals over frameworks.</h3>
-                <p>Frameworks change. Strong fundamentals remain.</p>
-            </div>
-            <div class="simple-card fade-in">
-                <strong>Philosophy</strong>
-                <h3>Build before claiming.</h3>
-                <p>I prefer demonstrating what I can actually build.</p>
-            </div>
-            <div class="simple-card fade-in">
-                <strong>Philosophy</strong>
-                <h3>Understand the abstraction.</h3>
-                <p>Using a tool is useful. Understanding what happens underneath it is better.</p>
-            </div>
-            <div class="simple-card fade-in">
-                <strong>Philosophy</strong>
-                <h3>Measure everything.</h3>
-                <p>Performance, reliability and maintainability are engineering problems — not afterthoughts.</p>
-            </div>
-        </div>
-        
-        <div style="text-align:center;margin-top:2rem;">
-            <a href="https://leetcode.com/u/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="contact-link fade-in">View LeetCode Profile</a>
-        </div>
-    </div>
-</section>
-
-<!-- Education -->
-<section class="section">
-    <div class="container">
-        <h2 class="section-title fade-in">Education & Current Focus</h2>
-        
-        <div class="simple-grid">
-            <div class="simple-card fade-in">
-                <strong>Degree</strong>
-                <h3>B.Tech — Computer Science & Engineering</h3>
-                <p>2023 — 2026</p>
-                <p style="margin-top: 0.5rem;">Represents my transition into Computer Science and software engineering, building a solid foundation.</p>
-            </div>
-            
-            <div class="simple-card fade-in">
-                <strong>Diploma</strong>
-                <h3>Diploma in Civil Engineering</h3>
-                <p>2020 — 2023</p>
-                <p style="margin-top: 0.5rem;">The beginning of my academic journey and technical problem-solving foundation.</p>
-            </div>
-        </div>
-
-        <div style="margin-top: 2rem;" class="experience-card fade-in">
-            <h3 class="experience-title" style="margin-bottom: 1rem;">Currently Focused On:</h3>
-            <div class="tags-list">
-                <span class="tag">Algorithms & Data Structures</span>
-                <span class="tag">Backend Engineering</span>
-                <span class="tag">Distributed Systems</span>
-                <span class="tag">System Design</span>
-                <span class="tag">AI Engineering</span>
-            </div>
-            <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-muted);">
-                Designing reliable APIs, databases, asynchronous systems, understanding queues, caching, concurrency, and building practical AI-powered software rather than simple AI demos.
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="section section-alt">
-    <div class="container">
-        <div class="contact-box">
-            <h2 class="section-title fade-in">Let's Connect</h2>
-            <p class="fade-in">
-                I'm currently looking for opportunities as a <strong>Software Engineer / Software Development Engineer</strong>. I'm looking for an environment where I can work on difficult technical problems, learn from experienced engineers and contribute to software used by real people.
-            </p>
-
-            <div class="contact-links fade-in">
-                <a href="mailto:abhishekchoubey312@gmail.com" class="contact-link">Email ↗</a>
-                <a href="https://github.com/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub ↗</a>
-                <a href="https://linkedin.com/in/abhishek-choubey" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn ↗</a>
-                <a href="#" class="contact-link">Resume ↗</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer>
-    <div class="container">
-        <div class="footer-content">
-            <div class="logo" style="margin-bottom: 0.5rem;">
-                <span style="color: #fff;">Abhishek</span><span style="color: rgba(255,255,255,0.7);"> Choubey</span>
-            </div>
-            <div style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-bottom: 0.5rem;">
-                Building systems. Solving problems. Learning every day.
-            </div>
-            <div class="footer-nav">
-                <a href="#about">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#philosophy">Philosophy</a>
-            </div>
-            <p class="copyright">
-                © 2026 Abhishek Choubey
-            </p>
-        </div>
-    </div>
-</footer>
-
-<script>
-    /* Scroll progress */
-    window.addEventListener('scroll', () => {
-        const scrollTop = document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        document.getElementById('progress-bar').style.width = docHeight > 0 ? (scrollTop / docHeight * 100) + '%' : '0%';
-    });
-
-    /* Navbar */
-    window.addEventListener('scroll', () => {
-        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
-    });
-
-    /* Mobile Menu */
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    hamburger.addEventListener('click', () => {
-        const isOpen = mobileMenu.classList.toggle('active');
-        hamburger.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    function closeMobileMenu() {
-        mobileMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Choubey — Backend Software Engineer &amp; AI Engineering</title>
+  <meta name="description" content="Portfolio of Abhishek Choubey — Backend Software Engineer building scalable systems, APIs, and intelligent AI-powered applications." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#FAFAFA',
+            surface: '#FFFFFF',
+            border: '#E4E4E7',
+            ink: '#111827',
+            slateMuted: '#52525B',
+            zincMeta: '#71717A',
+            accent: '#2563EB',
+            status: '#10B981',
+          },
+          maxWidth: {
+            editorial: '1040px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Editorial base refinements */
+    html {
+      background-color: #FAFAFA;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Fade-in */
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
+    /* Subtle architectural grid background for hero only */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(228, 228, 231, 0.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(228, 228, 231, 0.5) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Subtle dot grid for architecture schematic panels */
+    .diagram-grid {
+      background-image: radial-gradient(rgba(161, 161, 170, 0.35) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Scroll progress indicator */
+    #scroll-progress {
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 80ms linear;
+    }
+
+    /* Restrained scroll-reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 320ms ease-out, transform 320ms ease-out;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle card elevation */
+    .project-card {
+      transition: border-color 180ms ease, transform 200ms ease, box-shadow 200ms ease;
+    }
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .project-card:hover {
+        transform: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Active nav link styling */
+    .nav-link.active {
+      color: #111827;
+      font-weight: 500;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -21px;
+      height: 1.5px;
+      background-color: #2563EB;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease-out;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(12px) scale(0.99);
+      transition: transform 220ms ease-out;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Clean scrollbar for modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #FAFAFA;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 3px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #A1A1AA;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-sans selection:bg-blue-100 selection:text-ink">
+
+  <!-- Sticky Minimal Navigation -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-border">
+    <!-- Razor-thin Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-accent z-50 pointer-events-none" aria-hidden="true"></div>
+
+    <div class="max-w-editorial mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Monogram / Wordmark -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-ink text-white font-mono text-xs font-medium tracking-tight group-hover:bg-accent transition-colors">
+          AC
+        </span>
+        <span class="text-sm font-semibold tracking-tight text-ink">
+          Abhishek Choubey
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7">
+        <a href="#about" class="nav-link relative text-[13px] text-slateMuted hover:text-ink transition-colors">About</a>
+        <a href="#experience" class="nav-link relative text-[13px] text-slateMuted hover:text-ink transition-colors">Experience</a>
+        <a href="#projects" class="nav-link relative text-[13px] text-slateMuted hover:text-ink transition-colors">Projects</a>
+        <a href="#internal" class="nav-link relative text-[13px] text-slateMuted hover:text-ink transition-colors">Platforms</a>
+        <a href="#approach" class="nav-link relative text-[13px] text-slateMuted hover:text-ink transition-colors">Approach</a>
+        <a href="#skills" class="nav-link relative text-[13px] text-slateMuted hover:text-ink transition-colors">Skills</a>
+        <a href="#contact" class="nav-link relative text-[13px] text-slateMuted hover:text-ink transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action & Mobile Trigger -->
+      <div class="flex items-center gap-2">
+        <a
+          href="https://linkedin.com/in/abhishek-choubey"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-border bg-white text-[13px] font-medium text-slateMuted hover:text-ink hover:border-zinc-400 hover:bg-zinc-50 transition-colors"
+        >
+          <span>LinkedIn</span>
+          <span class="font-mono text-[11px] text-zincMeta" aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="https://github.com/choubey-abhishek"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-white text-[13px] font-medium text-ink hover:border-zinc-400 hover:bg-zinc-50 transition-colors"
+        >
+          <span>GitHub</span>
+          <svg class="w-3.5 h-3.5 text-zincMeta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-md border border-border bg-white text-ink hover:bg-zinc-50 transition-colors"
+        >
+          <svg id="menu-icon-open" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-white">
+      <div class="max-w-editorial mx-auto px-5 py-4 flex flex-col gap-1">
+        <a href="#about" class="mobile-nav-link py-2.5 text-sm text-slateMuted hover:text-ink border-b border-zinc-100">About</a>
+        <a href="#experience" class="mobile-nav-link py-2.5 text-sm text-slateMuted hover:text-ink border-b border-zinc-100">Experience</a>
+        <a href="#projects" class="mobile-nav-link py-2.5 text-sm text-slateMuted hover:text-ink border-b border-zinc-100">Projects</a>
+        <a href="#internal" class="mobile-nav-link py-2.5 text-sm text-slateMuted hover:text-ink border-b border-zinc-100">Platforms</a>
+        <a href="#approach" class="mobile-nav-link py-2.5 text-sm text-slateMuted hover:text-ink border-b border-zinc-100">Approach</a>
+        <a href="#skills" class="mobile-nav-link py-2.5 text-sm text-slateMuted hover:text-ink border-b border-zinc-100">Skills</a>
+        <a href="#contact" class="mobile-nav-link py-2.5 text-sm text-slateMuted hover:text-ink border-b border-zinc-100">Contact</a>
+        <div class="pt-3 flex flex-wrap gap-2">
+          <a href="https://linkedin.com/in/abhishek-choubey" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border bg-canvas font-mono text-xs text-ink">LinkedIn ↗</a>
+          <a href="https://github.com/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border bg-canvas font-mono text-xs text-ink">GitHub ↗</a>
+          <a href="https://leetcode.com/u/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border bg-canvas font-mono text-xs text-ink">LeetCode ↗</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative overflow-hidden border-b border-border bg-white">
+      <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-editorial mx-auto px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20">
+        <!-- Status Badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-canvas/90 backdrop-blur-sm mb-7">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status opacity-60"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-status"></span>
+          </span>
+          <span class="font-mono text-[11px] sm:text-xs text-slateMuted tracking-tight">
+            Backend Software Engineer · Software Engineer · AI Engineering
+          </span>
+        </div>
+
+        <!-- Primary Name & Positioning -->
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.08]">
+          Abhishek Choubey
+        </h1>
+
+        <p class="mt-4 text-xl sm:text-2xl font-medium text-ink tracking-tight max-w-3xl leading-snug">
+          Backend Software Engineer building scalable systems and intelligent applications.
+        </p>
+
+        <p class="mt-4 text-base text-slateMuted max-w-2xl leading-relaxed">
+          I design and develop backend services, APIs, and software products with a focus on performance, reliability, maintainability, and practical engineering.
+        </p>
+
+        <!-- Tech Stack Strip -->
+        <div class="mt-6 flex flex-wrap items-center gap-2">
+          <span class="font-mono text-xs text-zincMeta mr-1">CORE STACK:</span>
+          <div class="inline-flex flex-wrap items-center gap-1.5 font-mono text-xs text-ink bg-canvas border border-border rounded-md px-3 py-1.5">
+            <span>Java</span>
+            <span class="text-zinc-300">·</span>
+            <span>Spring Boot</span>
+            <span class="text-zinc-300">·</span>
+            <span>Node.js</span>
+            <span class="text-zinc-300">·</span>
+            <span>Python</span>
+            <span class="text-zinc-300">·</span>
+            <span>FastAPI</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-ink text-white text-sm font-medium hover:bg-zinc-800 transition-colors shadow-sm"
+          >
+            <span>View Projects</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a
+            href="#internal"
+            class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-md border border-border bg-white text-ink text-sm font-medium hover:border-zinc-400 hover:bg-zinc-50 transition-colors"
+          >
+            <span>Live Platforms</span>
+          </a>
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-md border border-border bg-white text-ink text-sm font-medium hover:border-zinc-400 hover:bg-zinc-50 transition-colors"
+          >
+            Contact
+          </a>
+        </div>
+
+        <!-- Quick Profile Links Bar -->
+        <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-slateMuted">
+          <a
+            href="https://linkedin.com/in/abhishek-choubey"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 text-zincMeta" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>linkedin.com/in/abhishek-choubey</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="text-zinc-300 select-none hidden sm:inline">|</span>
+          <a
+            href="https://github.com/choubey-abhishek"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 text-zincMeta" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>github.com/choubey-abhishek</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="text-zinc-300 select-none hidden sm:inline">|</span>
+          <a
+            href="https://leetcode.com/u/choubey-abhishek"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 text-zincMeta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            <span>leetcode.com/u/choubey-abhishek</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- 30-Second Recruiter Snapshot -->
+        <div class="mt-12 pt-8 border-t border-border">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-zincMeta mb-3">
+            30-Second Recruiter Snapshot
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border rounded-lg bg-canvas divide-y sm:divide-y-0 sm:divide-x divide-border overflow-hidden">
+            <div class="p-4 hover:bg-white transition-colors">
+              <div class="font-mono text-[11px] text-zincMeta uppercase tracking-wide">Current Role</div>
+              <div class="mt-1 text-sm font-semibold text-ink">Software Engineer</div>
+              <div class="text-xs text-slateMuted mt-0.5">Corporality Global</div>
+            </div>
+            <div class="p-4 hover:bg-white transition-colors">
+              <div class="font-mono text-[11px] text-zincMeta uppercase tracking-wide">Primary Focus</div>
+              <div class="mt-1 text-sm font-semibold text-ink">Backend &amp; AI Systems</div>
+              <div class="text-xs text-slateMuted mt-0.5">Services, APIs &amp; Workflows</div>
+            </div>
+            <div class="p-4 hover:bg-white transition-colors">
+              <div class="font-mono text-[11px] text-zincMeta uppercase tracking-wide">Problem Solving</div>
+              <div class="mt-1 text-sm font-semibold text-ink">350+ DSA Problems</div>
+              <div class="text-xs text-slateMuted mt-0.5">LeetCode (Medium &amp; Hard)</div>
+            </div>
+            <div class="p-4 hover:bg-white transition-colors">
+              <div class="font-mono text-[11px] text-zincMeta uppercase tracking-wide">Production Work</div>
+              <div class="mt-1 text-sm font-semibold text-ink">5+ Live Platforms</div>
+              <div class="text-xs text-slateMuted mt-0.5">ELVORA, Instastrategix, Corporality</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="py-16 sm:py-24 border-b border-border">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-10">
+          <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">01 / ABOUT</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">About Me</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Editorial Narrative -->
+          <div class="lg:col-span-7 space-y-4 text-[15px] leading-relaxed text-slateMuted">
+            <p class="text-ink font-medium text-base">
+              I am a Software Engineer focused on backend development, system design, and building practical software solutions.
+            </p>
+            <p>
+              My work involves developing backend services, integrating APIs, designing data workflows, and contributing to full-stack applications. I enjoy understanding complex requirements, breaking them into manageable engineering problems, and delivering maintainable solutions.
+            </p>
+            <p>
+              I have worked across professional web platforms, internal product development, business applications, and AI-powered workflows.
+            </p>
+            <p>
+              My engineering approach prioritises clean code, structured problem-solving, performance, reliability, and continuous improvement.
+            </p>
+            <p>
+              I have also solved 350+ Data Structures and Algorithms problems on LeetCode, strengthening my foundation in algorithms and computational problem-solving.
+            </p>
+          </div>
+
+          <!-- Right Structured Engineering Highlights Card -->
+          <div class="lg:col-span-5 bg-white border border-border rounded-lg p-6">
+            <div class="font-mono text-xs text-zincMeta uppercase tracking-wider pb-3 mb-4 border-b border-border flex items-center justify-between">
+              <span>Engineering Profile</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] text-emerald-700 font-medium normal-case">
+                <span class="w-1.5 h-1.5 rounded-full bg-status"></span>
+                Available for Roles
+              </span>
+            </div>
+            <dl class="space-y-4 text-sm">
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-zincMeta">Specialization</dt>
+                <dd class="text-ink font-medium text-right">Backend Systems &amp; AI Workflows</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-zincMeta">Core Languages</dt>
+                <dd class="font-mono text-xs text-ink text-right">Java, Python, TypeScript</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-zincMeta">Architecture Focus</dt>
+                <dd class="text-ink font-medium text-right">REST APIs, Caching, Rate Limiting</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-zincMeta">Algorithmic Foundation</dt>
+                <dd class="text-ink font-medium text-right">350+ LeetCode Problems</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-zincMeta">Location</dt>
+                <dd class="text-ink font-medium text-right">India (Open to Remote / On-site)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCE -->
+    <section id="experience" class="py-16 sm:py-24 border-b border-border bg-white">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-12">
+          <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">02 / EXPERIENCE</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Experience</h2>
+        </div>
+
+        <div class="space-y-12 border-l border-border pl-6 sm:pl-8 ml-1.5">
+          <!-- Role 1 -->
+          <article class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-ink border-2 border-white ring-1 ring-border" aria-hidden="true"></span>
+
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <div>
+                <h3 class="text-lg font-semibold text-ink tracking-tight">Software Engineer</h3>
+                <div class="text-sm font-medium text-slateMuted">Corporality Global</div>
+              </div>
+              <div class="font-mono text-xs text-zincMeta bg-canvas border border-border rounded px-2.5 py-1 self-start">
+                May 2026 – Present
+              </div>
+            </div>
+
+            <p class="mt-3 text-sm text-slateMuted leading-relaxed max-w-2xl">
+              Contributing to the development and improvement of business-focused digital products and web applications.
+            </p>
+
+            <div class="mt-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-zincMeta mb-2">Selected Contributions</div>
+              <ul class="space-y-2 text-sm text-slateMuted">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Developed and maintained website functionality across multiple business platforms.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Worked on frontend implementation, technical integrations, and application workflows.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Contributed to digital product development for Corporality Media, Calenix Global, and Brevix Global.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Worked on troubleshooting, feature improvements, and translating business requirements into technical solutions.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- External Production Chips -->
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-zincMeta mr-1">Live Platforms:</span>
+              <a href="https://corporalitymedia.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-accent hover:text-accent hover:bg-white transition-colors">
+                <span>corporalitymedia.com</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://calenix.global" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-accent hover:text-accent hover:bg-white transition-colors">
+                <span>calenix.global</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://brevix.global" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-accent hover:text-accent hover:bg-white transition-colors">
+                <span>brevix.global</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="relative pt-2">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-3.5 w-3 h-3 rounded-full bg-white border-2 border-zinc-400" aria-hidden="true"></span>
+
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <div>
+                <h3 class="text-lg font-semibold text-ink tracking-tight">Technical Automation &amp; Web Developer</h3>
+                <div class="text-sm font-medium text-slateMuted">Arts of Finance</div>
+              </div>
+              <div class="font-mono text-xs text-zincMeta bg-canvas border border-border rounded px-2.5 py-1 self-start">
+                August 2024 – April 2026
+              </div>
+            </div>
+
+            <p class="mt-3 text-sm text-slateMuted leading-relaxed max-w-2xl">
+              Worked on web development, technical integrations, and automation-driven business workflows.
+            </p>
+
+            <div class="mt-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-zincMeta mb-2">Selected Contributions</div>
+              <ul class="space-y-2 text-sm text-slateMuted">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Developed and improved web application functionality.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Worked on API integrations and technical workflows.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Supported troubleshooting and implementation of business requirements.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Contributed to improving digital operations through automation and development.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SELECTED PROJECTS — TECHNICAL CASE STUDIES -->
+    <section id="projects" class="py-16 sm:py-24 border-b border-border">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+          <div>
+            <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">03 / SELECTED PROJECTS</div>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Selected Projects</h2>
+          </div>
+          <p class="text-sm text-slateMuted max-w-md">
+            Select any card to inspect its system architecture, engineering trade-offs, and technical breakdown.
+          </p>
+        </div>
+
+        <!-- 2x2 Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Project 01: ELVORA -->
+          <article
+            class="project-card group bg-white border border-border rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/30"
+            data-project="elvora"
+            tabindex="0"
+            role="button"
+            aria-label="Open case study for ELVORA"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-xs text-zincMeta">01</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-canvas border border-border text-slateMuted">
+                  Professional Networking Platform
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-xl font-semibold text-ink tracking-tight group-hover:text-accent transition-colors">
+                  ELVORA
+                </h3>
+                <a
+                  href="https://elv0ra.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:underline shrink-0"
+                >
+                  <span>elv0ra.vercel.app</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+                A professional networking product designed around founder communities, business connections, profiles, and social interactions.
+              </p>
+
+              <ul class="mt-4 space-y-1.5 text-xs text-slateMuted">
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>Application development using Next.js and TypeScript.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>Authentication and Supabase integration with PostgreSQL.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>Profiles, communities, events, and search functionality.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-zinc-100">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">Next.js</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">TypeScript</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">Supabase</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">PostgreSQL</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+                  Read Case Study <span aria-hidden="true">→</span>
+                </span>
+                <span class="font-mono text-[11px] text-zincMeta">Architecture + Decisions</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Scalable URL Shortener -->
+          <article
+            class="project-card group bg-white border border-border rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/30"
+            data-project="url-shortener"
+            tabindex="0"
+            role="button"
+            aria-label="Open case study for Scalable URL Shortener"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-xs text-zincMeta">02</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-canvas border border-border text-slateMuted">
+                  Backend Engineering
+                </span>
+              </div>
+              <h3 class="text-xl font-semibold text-ink tracking-tight group-hover:text-accent transition-colors">
+                Scalable URL Shortener
+              </h3>
+              <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+                A backend-focused project exploring efficient URL management, low-latency redirection, and high-throughput request handling.
+              </p>
+
+              <ul class="mt-4 space-y-1.5 text-xs text-slateMuted">
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>URL creation and redirection with Base62 encoding.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>Redis caching strategies for hot lookup performance.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>Rate limiting and REST API design considerations.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-zinc-100">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">Node.js</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">Express.js</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">Redis</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">MongoDB</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+                  Read Case Study <span aria-hidden="true">→</span>
+                </span>
+                <span class="font-mono text-[11px] text-zincMeta">Architecture + Decisions</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: AI-Powered Analytics Platform -->
+          <article
+            class="project-card group bg-white border border-border rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/30"
+            data-project="ai-analytics"
+            tabindex="0"
+            role="button"
+            aria-label="Open case study for AI-Powered Analytics Platform"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-xs text-zincMeta">03</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-canvas border border-border text-slateMuted">
+                  AI &amp; Backend Engineering
+                </span>
+              </div>
+              <h3 class="text-xl font-semibold text-ink tracking-tight group-hover:text-accent transition-colors">
+                AI-Powered Analytics Platform
+              </h3>
+              <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+                An analytics application combining backend services, structured data processing, and AI-powered insight generation.
+              </p>
+
+              <ul class="mt-4 space-y-1.5 text-xs text-slateMuted">
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>FastAPI backend services and RESTful API contracts.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>Data-processing workflows and validation pipelines.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>LLM synthesis for automated analytical summaries.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-zinc-100">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">Python</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">FastAPI</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">React</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">OpenAI API</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+                  Read Case Study <span aria-hidden="true">→</span>
+                </span>
+                <span class="font-mono text-[11px] text-zincMeta">Architecture + Decisions</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04: Multi-Agent AI Workflow System -->
+          <article
+            class="project-card group bg-white border border-border rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/30"
+            data-project="multi-agent"
+            tabindex="0"
+            role="button"
+            aria-label="Open case study for Multi-Agent AI Workflow System"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-xs text-zincMeta">04</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-canvas border border-border text-slateMuted">
+                  AI Application Development
+                </span>
+              </div>
+              <h3 class="text-xl font-semibold text-ink tracking-tight group-hover:text-accent transition-colors">
+                Multi-Agent AI Workflow System
+              </h3>
+              <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+                Exploring agent-based workflows for structured task execution, stateful orchestration, and reliable automation.
+              </p>
+
+              <ul class="mt-4 space-y-1.5 text-xs text-slateMuted">
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>Stateful graph orchestration using LangGraph.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>Tool-calling ReAct agents with deterministic routing.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-400 font-mono">—</span>
+                  <span>FastAPI orchestration layer with latency observability.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-zinc-100">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">Python</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">FastAPI</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">LangGraph</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-border text-slateMuted">LLM Integrations</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+                  Read Case Study <span aria-hidden="true">→</span>
+                </span>
+                <span class="font-mono text-[11px] text-zincMeta">Architecture + Decisions</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERNAL PROJECTS & LIVE PLATFORMS -->
+    <section id="internal" class="py-16 sm:py-24 border-b border-border bg-white">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-10">
+          <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">04 / INTERNAL PROJECTS &amp; PLATFORMS</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Internal Projects &amp; Live Platforms</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Card 1: ELVORA -->
+          <div class="bg-canvas border border-border rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] text-zincMeta uppercase tracking-wider">Internal Product</span>
+                <span class="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-status"></span>
+                  Live
+                </span>
+              </div>
+              <h3 class="text-base font-semibold text-ink">ELVORA — Professional Networking Platform</h3>
+              <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+                Contributed to full-stack product development including authentication, profiles, founder communities, events, search, and Supabase/PostgreSQL integrations.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-border/80 flex flex-wrap gap-2">
+              <a
+                href="https://elv0ra.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white font-mono text-xs text-ink hover:border-accent hover:text-accent transition-colors"
+              >
+                <span>elv0ra.vercel.app</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: Instastrategix -->
+          <div class="bg-canvas border border-border rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] text-zincMeta uppercase tracking-wider">Internal Platform</span>
+                <span class="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-status"></span>
+                  Live
+                </span>
+              </div>
+              <h3 class="text-base font-semibold text-ink">Instastrategix — Digital Systems &amp; Web Platform</h3>
+              <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+                Designed and deployed a focused web platform showcasing AI-driven automation workflows, product engineering, and modern digital growth systems.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-border/80 flex flex-wrap gap-2">
+              <a
+                href="https://instastrategix.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white font-mono text-xs text-ink hover:border-accent hover:text-accent transition-colors"
+              >
+                <span>instastrategix.vercel.app</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Business Digital Platforms -->
+          <div class="bg-canvas border border-border rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] text-zincMeta uppercase tracking-wider">Production Web Platforms</span>
+                <span class="font-mono text-[11px] text-zincMeta">Corporality Global</span>
+              </div>
+              <h3 class="text-base font-semibold text-ink">Business Digital Platforms</h3>
+              <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+                Contributed to engineering, technical integrations, and web experience improvements across multiple live corporate products.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-border/80 flex flex-wrap gap-2">
+              <a
+                href="https://corporalitymedia.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-border bg-white font-mono text-xs text-ink hover:border-accent hover:text-accent transition-colors"
+              >
+                <span>corporalitymedia.com</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://calenix.global"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-border bg-white font-mono text-xs text-ink hover:border-accent hover:text-accent transition-colors"
+              >
+                <span>calenix.global</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://brevix.global"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-border bg-white font-mono text-xs text-ink hover:border-accent hover:text-accent transition-colors"
+              >
+                <span>brevix.global</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 4: Technical Problem Solving -->
+          <div class="bg-canvas border border-border rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 transition-colors">
+            <div>
+              <div class="font-mono text-[11px] text-zincMeta uppercase tracking-wider mb-2">Operations &amp; Quality</div>
+              <h3 class="text-base font-semibold text-ink">Technical Problem Solving &amp; Workflows</h3>
+              <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+                Worked on application debugging, REST API integrations, feature implementation, workflow automation, and end-to-end testing to keep production systems reliable.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-border/80 flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-border text-slateMuted">API Integration</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-border text-slateMuted">Debugging</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-border text-slateMuted">Automation</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-border text-slateMuted">QA &amp; Testing</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-8 pt-6 border-t border-border text-sm text-slateMuted italic">
+          "My focus is on contributing practical engineering solutions while maintaining code quality, functionality, and usability."
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. ENGINEERING APPROACH -->
+    <section id="approach" class="py-16 sm:py-24 border-b border-border">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-12">
+          <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">05 / ENGINEERING APPROACH</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Engineering Approach</h2>
+        </div>
+
+        <div class="relative">
+          <!-- Subtle horizontal connecting line on desktop -->
+          <div class="hidden lg:block absolute top-6 left-0 right-0 h-px bg-border" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <!-- Step 01 -->
+            <div class="relative bg-white border border-border rounded-lg p-5 hover:border-zinc-400 transition-colors">
+              <div class="font-mono text-xs font-medium text-accent mb-2">01</div>
+              <h3 class="text-base font-semibold text-ink">Understand</h3>
+              <p class="mt-2 text-xs text-slateMuted leading-relaxed">
+                Analyse requirements, identify constraints, and understand the underlying problem before implementation.
+              </p>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="relative bg-white border border-border rounded-lg p-5 hover:border-zinc-400 transition-colors">
+              <div class="font-mono text-xs font-medium text-accent mb-2">02</div>
+              <h3 class="text-base font-semibold text-ink">Design</h3>
+              <p class="mt-2 text-xs text-slateMuted leading-relaxed">
+                Define application architecture, API contracts, database structures, and system workflows.
+              </p>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="relative bg-white border border-border rounded-lg p-5 hover:border-zinc-400 transition-colors">
+              <div class="font-mono text-xs font-medium text-accent mb-2">03</div>
+              <h3 class="text-base font-semibold text-ink">Develop</h3>
+              <p class="mt-2 text-xs text-slateMuted leading-relaxed">
+                Build modular, maintainable software using appropriate technologies and engineering practices.
+              </p>
+            </div>
+
+            <!-- Step 04 -->
+            <div class="relative bg-white border border-border rounded-lg p-5 hover:border-zinc-400 transition-colors">
+              <div class="font-mono text-xs font-medium text-accent mb-2">04</div>
+              <h3 class="text-base font-semibold text-ink">Validate</h3>
+              <p class="mt-2 text-xs text-slateMuted leading-relaxed">
+                Test functionality, debug issues, review edge cases, and evaluate performance.
+              </p>
+            </div>
+
+            <!-- Step 05 -->
+            <div class="relative bg-white border border-border rounded-lg p-5 hover:border-zinc-400 transition-colors">
+              <div class="font-mono text-xs font-medium text-accent mb-2">05</div>
+              <h3 class="text-base font-semibold text-ink">Improve</h3>
+              <p class="mt-2 text-xs text-slateMuted leading-relaxed">
+                Refine implementations, address bottlenecks, and improve reliability and maintainability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TECHNICAL SKILLS & TOOLS -->
+    <section id="skills" class="py-16 sm:py-24 border-b border-border bg-white">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-10">
+          <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">06 / TECHNICAL CAPABILITIES</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Technical Skills &amp; Tools</h2>
+        </div>
+
+        <!-- Specification-Sheet Matrix -->
+        <div class="border border-border rounded-lg overflow-hidden bg-canvas divide-y divide-border">
+          <div class="grid grid-cols-1 md:grid-cols-12 p-5 bg-white hover:bg-canvas/50 transition-colors">
+            <div class="md:col-span-4 font-mono text-xs uppercase tracking-wider text-zincMeta mb-2 md:mb-0 flex items-center">
+              Programming Languages
+            </div>
+            <div class="md:col-span-8 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Java</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Python</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">JavaScript</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">TypeScript</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">C++</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 p-5 bg-white hover:bg-canvas/50 transition-colors">
+            <div class="md:col-span-4 font-mono text-xs uppercase tracking-wider text-zincMeta mb-2 md:mb-0 flex items-center">
+              Backend Engineering
+            </div>
+            <div class="md:col-span-8 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Spring Boot</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Node.js</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Express.js</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">FastAPI</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 p-5 bg-white hover:bg-canvas/50 transition-colors">
+            <div class="md:col-span-4 font-mono text-xs uppercase tracking-wider text-zincMeta mb-2 md:mb-0 flex items-center">
+              Frontend Development
+            </div>
+            <div class="md:col-span-8 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">React.js</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Next.js</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">HTML</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">CSS</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 p-5 bg-white hover:bg-canvas/50 transition-colors">
+            <div class="md:col-span-4 font-mono text-xs uppercase tracking-wider text-zincMeta mb-2 md:mb-0 flex items-center">
+              Databases
+            </div>
+            <div class="md:col-span-8 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">PostgreSQL</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">MongoDB</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Redis</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">SQL</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 p-5 bg-white hover:bg-canvas/50 transition-colors">
+            <div class="md:col-span-4 font-mono text-xs uppercase tracking-wider text-zincMeta mb-2 md:mb-0 flex items-center">
+              AI Engineering
+            </div>
+            <div class="md:col-span-8 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">LLM Applications</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">RAG</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">LangGraph</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">AI Integrations</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Workflow Automation</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 p-5 bg-white hover:bg-canvas/50 transition-colors">
+            <div class="md:col-span-4 font-mono text-xs uppercase tracking-wider text-zincMeta mb-2 md:mb-0 flex items-center">
+              Engineering Concepts
+            </div>
+            <div class="md:col-span-8 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Data Structures &amp; Algorithms</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">OOP</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">DBMS</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">API Design</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">System Design</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Caching</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Rate Limiting</span>
+              <span class="px-2.5 py-1 rounded border border-border bg-canvas font-mono text-xs text-ink hover:border-zinc-400 transition-colors">Debugging</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Development Tools Full-Width Row -->
+        <div class="mt-6 border border-border rounded-lg p-5 bg-canvas">
+          <div class="font-mono text-xs uppercase tracking-wider text-zincMeta mb-3">
+            Development Tools &amp; Infrastructure
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">Git</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">GitHub</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">Docker</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">Postman</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">Supabase</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">Vercel</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">GitHub Actions</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">Vitest</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">Playwright</span>
+            <span class="px-2.5 py-1 rounded border border-border bg-white font-mono text-xs text-slateMuted">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CERTIFICATIONS & ACHIEVEMENTS -->
+    <section id="certifications" class="py-16 sm:py-24 border-b border-border">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-10">
+          <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">07 / CREDENTIALS</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Certifications &amp; Achievements</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Left: Problem-Solving Achievement -->
+          <div class="bg-white border border-border rounded-lg p-6 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider text-zincMeta mb-3">Problem-Solving Achievement</div>
+              <h3 class="text-lg font-semibold text-ink">350+ Data Structures &amp; Algorithms</h3>
+              <ul class="mt-3 space-y-2 text-sm text-slateMuted">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Solved 350+ Data Structures and Algorithms problems on LeetCode.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0"></span>
+                  <span>Practised medium and hard-level algorithmic problems across trees, graphs, dynamic programming, and sliding window patterns.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-zinc-100">
+              <a
+                href="https://leetcode.com/u/choubey-abhishek"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
+              >
+                <span>leetcode.com/u/choubey-abhishek</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Professional Certifications -->
+          <div class="bg-white border border-border rounded-lg p-6 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider text-zincMeta mb-3">Professional Certifications</div>
+
+              <div class="border border-border rounded-md p-4 bg-canvas">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="text-sm font-semibold text-ink">Python (Basic) Certification</div>
+                    <div class="text-xs text-slateMuted mt-0.5">HackerRank · Issued Credential</div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 font-mono text-[11px] text-emerald-700 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-status"></span>
+                    Verified
+                  </span>
+                </div>
+                <div class="mt-3 pt-3 border-t border-border flex items-center justify-between text-xs">
+                  <span class="font-mono text-zincMeta">Issuing Org: HackerRank</span>
+                  <a
+                    href="https://www.hackerrank.com/certificates"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-accent hover:underline"
+                  >
+                    Verify Credential ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-5 text-xs text-zincMeta">
+              Only verified technical certifications are displayed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EDUCATION -->
+    <section id="education" class="py-16 sm:py-24 border-b border-border bg-white">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-10">
+          <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">08 / EDUCATION</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Education</h2>
+        </div>
+
+        <div class="border border-border rounded-lg divide-y divide-border overflow-hidden bg-canvas">
+          <!-- Row 1 -->
+          <div class="p-5 sm:p-6 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 hover:bg-canvas/50 transition-colors">
+            <div>
+              <h3 class="text-base font-semibold text-ink">B.Tech — Computer Science &amp; Engineering</h3>
+              <p class="text-sm text-slateMuted mt-0.5">Infinity Management &amp; Engineering College, Sagar</p>
+            </div>
+            <div class="font-mono text-xs text-zincMeta sm:text-right shrink-0">
+              2023 – 2026
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="p-5 sm:p-6 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 hover:bg-canvas/50 transition-colors">
+            <div>
+              <h3 class="text-base font-semibold text-ink">Diploma — Civil Engineering</h3>
+              <p class="text-sm text-slateMuted mt-0.5">Government Polytechnic College, Khurai</p>
+            </div>
+            <div class="font-mono text-xs text-zincMeta sm:text-right shrink-0">
+              2021 – 2023
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="p-5 sm:p-6 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 hover:bg-canvas/50 transition-colors">
+            <div>
+              <h3 class="text-base font-semibold text-ink">High School</h3>
+              <p class="text-sm text-slateMuted mt-0.5">Gyanodaya CBSE School, Khurai</p>
+            </div>
+            <div class="font-mono text-xs text-zincMeta sm:text-right shrink-0">
+              Mathematics
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT & PROFILES -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-editorial mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-10">
+          <div class="font-mono text-xs text-zincMeta tracking-wider uppercase">09 / CONTACT</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Let's Build Something Meaningful.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Column: Direct Contact -->
+          <div class="lg:col-span-6 space-y-5">
+            <p class="text-[15px] text-slateMuted leading-relaxed">
+              I'm interested in software engineering opportunities where I can contribute to backend systems, scalable applications, and thoughtful engineering solutions.
+            </p>
+            <p class="text-[15px] text-slateMuted leading-relaxed">
+              Open to connecting with engineering teams, recruiters, and professionals working on challenging technical problems.
+            </p>
+
+            <!-- Direct Email Card -->
+            <div class="pt-2">
+              <div class="bg-white border border-border rounded-lg p-5">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-zincMeta mb-1.5">Direct Email</div>
+                <div class="font-mono text-sm sm:text-base text-ink font-medium break-all" id="email-text">
+                  abhishekchoubey312@gmail.com
+                </div>
+                <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-ink text-white text-xs font-medium hover:bg-zinc-800 transition-colors"
+                  >
+                    <svg id="copy-icon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg id="check-icon" class="w-3.5 h-3.5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span id="copy-label">Copy Email</span>
+                  </button>
+                  <a
+                    href="mailto:abhishekchoubey312@gmail.com"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-border bg-white text-ink text-xs font-medium hover:border-zinc-400 hover:bg-zinc-50 transition-colors"
+                  >
+                    <span>Send Email</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Find Me Online -->
+          <div class="lg:col-span-6">
+            <div class="font-mono text-xs uppercase tracking-wider text-zincMeta mb-3">Find Me Online</div>
+            <div class="border border-border rounded-lg bg-white divide-y divide-border overflow-hidden">
+              <a
+                href="https://linkedin.com/in/abhishek-choubey"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between p-4 hover:bg-canvas transition-colors"
+              >
+                <div>
+                  <div class="text-sm font-semibold text-ink group-hover:text-accent transition-colors">LinkedIn</div>
+                  <div class="text-xs text-slateMuted mt-0.5">Professional experience and career</div>
+                  <div class="font-mono text-[11px] text-zincMeta mt-1">linkedin.com/in/abhishek-choubey</div>
+                </div>
+                <span class="font-mono text-sm text-zincMeta group-hover:text-accent transition-colors" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://github.com/choubey-abhishek"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between p-4 hover:bg-canvas transition-colors"
+              >
+                <div>
+                  <div class="text-sm font-semibold text-ink group-hover:text-accent transition-colors">GitHub</div>
+                  <div class="text-xs text-slateMuted mt-0.5">Engineering projects and code repositories</div>
+                  <div class="font-mono text-[11px] text-zincMeta mt-1">github.com/choubey-abhishek</div>
+                </div>
+                <span class="font-mono text-sm text-zincMeta group-hover:text-accent transition-colors" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://leetcode.com/u/choubey-abhishek"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between p-4 hover:bg-canvas transition-colors"
+              >
+                <div>
+                  <div class="text-sm font-semibold text-ink group-hover:text-accent transition-colors">LeetCode</div>
+                  <div class="text-xs text-slateMuted mt-0.5">Data structures and algorithmic problem-solving</div>
+                  <div class="font-mono text-[11px] text-zincMeta mt-1">leetcode.com/u/choubey-abhishek</div>
+                </div>
+                <span class="font-mono text-sm text-zincMeta group-hover:text-accent transition-colors" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://elv0ra.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between p-4 hover:bg-canvas transition-colors"
+              >
+                <div>
+                  <div class="text-sm font-semibold text-ink group-hover:text-accent transition-colors">ELVORA</div>
+                  <div class="text-xs text-slateMuted mt-0.5">Professional networking platform</div>
+                  <div class="font-mono text-[11px] text-zincMeta mt-1">elv0ra.vercel.app</div>
+                </div>
+                <span class="font-mono text-sm text-zincMeta group-hover:text-accent transition-colors" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://instastrategix.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between p-4 hover:bg-canvas transition-colors"
+              >
+                <div>
+                  <div class="text-sm font-semibold text-ink group-hover:text-accent transition-colors">Instastrategix</div>
+                  <div class="text-xs text-slateMuted mt-0.5">Digital systems and automation platform</div>
+                  <div class="font-mono text-[11px] text-zincMeta mt-1">instastrategix.vercel.app</div>
+                </div>
+                <span class="font-mono text-sm text-zincMeta group-hover:text-accent transition-colors" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-border bg-white">
+    <div class="max-w-editorial mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zincMeta">
+      <div>© 2026 Abhishek Choubey · Backend &amp; AI Software Engineer</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://linkedin.com/in/abhishek-choubey" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+        <a href="https://github.com/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+        <a href="https://leetcode.com/u/choubey-abhishek" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LeetCode</a>
+        <span class="text-zinc-300" aria-hidden="true">·</span>
+        <a href="#top" class="font-mono text-ink hover:text-accent transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE TECHNICAL CASE STUDY MODAL -->
+  <div
+    id="case-study-modal"
+    class="modal-backdrop fixed inset-0 z-50 bg-zinc-950/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-panel bg-white border border-border rounded-xl w-full max-w-3xl max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-border flex items-center justify-between bg-canvas shrink-0">
+        <div class="flex items-center gap-3">
+          <span id="modal-index" class="font-mono text-xs text-zincMeta">01</span>
+          <span class="text-zinc-300">/</span>
+          <span id="modal-category" class="font-mono text-xs text-slateMuted">Category</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded border border-border bg-white text-zincMeta">ESC</span>
+          <button
+            id="modal-close-btn"
+            type="button"
+            aria-label="Close case study"
+            class="p-1.5 rounded-md border border-border bg-white text-slateMuted hover:text-ink hover:border-zinc-400 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-6 sm:p-8 overflow-y-auto custom-scroll space-y-8">
+        <div>
+          <h3 id="modal-title" class="text-2xl font-bold text-ink tracking-tight">Project Title</h3>
+          <p id="modal-overview" class="mt-2.5 text-sm sm:text-[15px] text-slateMuted leading-relaxed"></p>
+        </div>
+
+        <!-- Architecture Diagram -->
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-zincMeta mb-3">
+            System Architecture Schematic
+          </div>
+          <div id="modal-diagram" class="diagram-grid border border-border rounded-lg bg-canvas p-4 sm:p-5 overflow-x-auto">
+            <!-- Injected inline SVG -->
+          </div>
+        </div>
+
+        <!-- Engineering Decisions & Contributions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="border border-border rounded-lg p-5 bg-white">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-zincMeta mb-3">
+              Engineering Decisions &amp; Trade-offs
+            </div>
+            <ul id="modal-decisions" class="space-y-2.5 text-xs sm:text-sm text-slateMuted"></ul>
+          </div>
+
+          <div class="border border-border rounded-lg p-5 bg-white">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-zincMeta mb-3">
+              Contributions &amp; Focus Areas
+            </div>
+            <ul id="modal-contributions" class="space-y-2.5 text-xs sm:text-sm text-slateMuted"></ul>
+          </div>
+        </div>
+
+        <!-- Tech Stack & Links -->
+        <div class="pt-4 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
+          <div id="modal-links" class="flex items-center gap-2.5 shrink-0"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. Case Study Data & Monochrome Engineering SVG Diagrams
+         --------------------------------------------------------- */
+      const CASE_STUDIES = {
+        elvora: {
+          index: '01',
+          category: 'Professional Networking Platform',
+          title: 'ELVORA',
+          overview:
+            'A professional networking product built around founder communities, business connections, structured user profiles, events, and real-time search. Engineered for type-safety, clean authentication boundaries, and scalable relational data modeling.',
+          decisions: [
+            'Adopted Next.js App Router with TypeScript to enforce end-to-end type contracts between UI components and server actions.',
+            'Used Supabase Auth paired with PostgreSQL Row-Level Security (RLS) to keep authorization close to the data layer.',
+            'Structured relational schemas for profiles, communities, and events to support indexed search and clean joins.'
+          ],
+          contributions: [
+            'Application development using Next.js and TypeScript.',
+            'Authentication workflows and Supabase integration.',
+            'Development of profiles, communities, events, and search functionality.',
+            'Testing, debugging, and application workflow improvements.'
+          ],
+          stack: ['Next.js', 'TypeScript', 'React', 'Supabase', 'PostgreSQL', 'Vercel'],
+          links: [
+            { label: 'elv0ra.vercel.app', url: 'https://elv0ra.vercel.app', primary: true },
+            { label: 'GitHub', url: 'https://github.com/choubey-abhishek', primary: false }
+          ],
+          diagram: `
+            <svg viewBox="0 0 760 170" class="w-full h-auto min-w-[560px]" role="img" aria-label="ELVORA System Architecture Diagram">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A" />
+                </marker>
+              </defs>
+              <rect x="10" y="45" width="130" height="68" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="75" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Client UI</text>
+              <text x="75" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Next.js / React</text>
+
+              <rect x="175" y="45" width="145" height="68" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.25"/>
+              <text x="247" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">App Router</text>
+              <text x="247" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Server Actions &amp; API</text>
+
+              <rect x="355" y="45" width="150" height="68" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="430" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Supabase Auth</text>
+              <text x="430" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">JWT &amp; RLS Policies</text>
+
+              <rect x="540" y="30" width="205" height="98" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="642" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">PostgreSQL</text>
+              <text x="642" y="75" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Profiles · Communities</text>
+              <text x="642" y="91" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Events · Search Index</text>
+              <text x="642" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#2563EB">elv0ra.vercel.app</text>
+
+              <line x1="140" y1="79" x2="173" y2="79" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow)"/>
+              <line x1="320" y1="79" x2="353" y2="79" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow)"/>
+              <line x1="505" y1="79" x2="538" y2="79" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow)"/>
+            </svg>
+          `
+        },
+
+        'url-shortener': {
+          index: '02',
+          category: 'Backend Engineering',
+          title: 'Scalable URL Shortener',
+          overview:
+            'A backend-focused engineering project designed to explore low-latency URL redirection, collision-free short code generation, caching tiers, and rate-limiting protections under read-heavy traffic patterns.',
+          decisions: [
+            'Implemented a cache-aside pattern with Redis so frequently accessed short URLs resolve in-memory without hitting the primary database.',
+            'Applied Base62 encoding to produce compact, URL-safe, deterministic identifiers.',
+            'Added request rate limiting at the API layer to prevent abuse and protect downstream database throughput.'
+          ],
+          contributions: [
+            'URL creation and HTTP redirection endpoints with clean REST contracts.',
+            'Redis caching strategy for hot lookup optimization.',
+            'Rate-limiting middleware and error handling.',
+            'Database indexing and performance considerations.'
+          ],
+          stack: ['Node.js', 'Express.js', 'Redis', 'MongoDB', 'REST APIs', 'Base62 Encoding'],
+          links: [
+            { label: 'GitHub Repository', url: 'https://github.com/choubey-abhishek', primary: true }
+          ],
+          diagram: `
+            <svg viewBox="0 0 760 180" class="w-full h-auto min-w-[560px]" role="img" aria-label="Scalable URL Shortener Architecture Diagram">
+              <defs>
+                <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A" />
+                </marker>
+              </defs>
+              <rect x="10" y="55" width="110" height="64" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="65" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Client</text>
+              <text x="65" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">GET / POST</text>
+
+              <rect x="155" y="55" width="145" height="64" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.25"/>
+              <text x="227" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">API Gateway</text>
+              <text x="227" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Rate Limiter</text>
+
+              <rect x="335" y="55" width="165" height="64" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="417" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Express Service</text>
+              <text x="417" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Base62 Encoder</text>
+
+              <rect x="545" y="18" width="195" height="58" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.25"/>
+              <text x="642" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Redis Cache</text>
+              <text x="642" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Hot Lookups (TTL)</text>
+
+              <rect x="545" y="102" width="195" height="58" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="642" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Primary Database</text>
+              <text x="642" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Persistent Mapping</text>
+
+              <line x1="120" y1="87" x2="153" y2="87" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow2)"/>
+              <line x1="300" y1="87" x2="333" y2="87" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow2)"/>
+              <path d="M 500 78 L 522 78 L 522 47 L 543 47" fill="none" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow2)"/>
+              <path d="M 500 96 L 522 96 L 522 131 L 543 131" fill="none" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow2)"/>
+            </svg>
+          `
+        },
+
+        'ai-analytics': {
+          index: '03',
+          category: 'AI & Backend Engineering',
+          title: 'AI-Powered Analytics Platform',
+          overview:
+            'An analytics platform combining FastAPI backend services, structured data ingestion pipelines, and LLM-powered synthesis to turn raw operational metrics into actionable summaries.',
+          decisions: [
+            'Separated deterministic data aggregation from LLM synthesis so numerical accuracy is never compromised by generative outputs.',
+            'Used FastAPI with Pydantic schemas to enforce strict payload validation at the ingestion boundary.',
+            'Designed asynchronous request handling to keep dashboard interactions responsive during LLM inference.'
+          ],
+          contributions: [
+            'Backend API design and implementation with Python and FastAPI.',
+            'AI integration and structured prompt/output pipelines.',
+            'Data-processing workflows and validation.',
+            'Application performance, reliability, and error resilience.'
+          ],
+          stack: ['Python', 'FastAPI', 'React', 'OpenAI API', 'Data Workflows', 'REST APIs'],
+          links: [
+            { label: 'GitHub Repository', url: 'https://github.com/choubey-abhishek', primary: true }
+          ],
+          diagram: `
+            <svg viewBox="0 0 760 170" class="w-full h-auto min-w-[560px]" role="img" aria-label="AI-Powered Analytics Platform Architecture Diagram">
+              <defs>
+                <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A" />
+                </marker>
+              </defs>
+              <rect x="10" y="48" width="135" height="68" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="77" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">React UI</text>
+              <text x="77" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Analytics Dashboard</text>
+
+              <rect x="180" y="48" width="150" height="68" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.25"/>
+              <text x="255" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">FastAPI Service</text>
+              <text x="255" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Validation Pipeline</text>
+
+              <rect x="365" y="48" width="165" height="68" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="447" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Analytics + LLM</text>
+              <text x="447" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Metrics &amp; Synthesis</text>
+
+              <rect x="565" y="48" width="180" height="68" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="655" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Structured Output</text>
+              <text x="655" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Insights &amp; Visuals</text>
+
+              <line x1="145" y1="82" x2="178" y2="82" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow3)"/>
+              <line x1="330" y1="82" x2="363" y2="82" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow3)"/>
+              <line x1="530" y1="82" x2="563" y2="82" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow3)"/>
+            </svg>
+          `
+        },
+
+        'multi-agent': {
+          index: '04',
+          category: 'AI Application Development',
+          title: 'Multi-Agent AI Workflow System',
+          overview:
+            'An exploration of agent-based workflows for structured task execution and automation, using explicit state graphs to coordinate specialized tool-calling agents reliably.',
+          decisions: [
+            'Modeled workflows as explicit LangGraph state machines rather than unconstrained loops to guarantee predictable termination and error recovery.',
+            'Isolated tool execution boundaries with typed schemas to minimize malformed tool calls.',
+            'Added latency and token tracking at the orchestration layer to evaluate cost and performance per workflow run.'
+          ],
+          contributions: [
+            'Graph-based workflow orchestration with LangGraph.',
+            'FastAPI orchestration endpoints for task triggers.',
+            'ReAct tool-calling agent design and structured state handoffs.',
+            'Observability considerations for latency and token usage.'
+          ],
+          stack: ['Python', 'FastAPI', 'LangGraph', 'LLM Integrations'],
+          links: [
+            { label: 'GitHub Repository', url: 'https://github.com/choubey-abhishek', primary: true }
+          ],
+          diagram: `
+            <svg viewBox="0 0 760 170" class="w-full h-auto min-w-[560px]" role="img" aria-label="Multi-Agent AI Workflow System Architecture Diagram">
+              <defs>
+                <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A" />
+                </marker>
+              </defs>
+              <rect x="10" y="48" width="125" height="68" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="72" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Task Trigger</text>
+              <text x="72" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">FastAPI Endpoint</text>
+
+              <rect x="170" y="48" width="160" height="68" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.25"/>
+              <text x="250" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">LangGraph State</text>
+              <text x="250" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Router &amp; Memory</text>
+
+              <rect x="365" y="48" width="165" height="68" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="447" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">ReAct Agents</text>
+              <text x="447" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Tool Execution</text>
+
+              <rect x="565" y="48" width="180" height="68" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.25"/>
+              <text x="655" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#111827">Observability</text>
+              <text x="655" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Latency &amp; Tokens</text>
+
+              <line x1="135" y1="82" x2="168" y2="82" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow4)"/>
+              <line x1="330" y1="82" x2="363" y2="82" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow4)"/>
+              <line x1="530" y1="82" x2="563" y2="82" stroke="#71717A" stroke-width="1.25" marker-end="url(#arrow4)"/>
+            </svg>
+          `
+        }
+      };
+
+      /* ---------------------------------------------------------
+         2. Case Study Modal Logic
+         --------------------------------------------------------- */
+      const modal = document.getElementById('case-study-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalIndex = document.getElementById('modal-index');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTitle = document.getElementById('modal-title');
+      const modalOverview = document.getElementById('modal-overview');
+      const modalDiagram = document.getElementById('modal-diagram');
+      const modalDecisions = document.getElementById('modal-decisions');
+      const modalContributions = document.getElementById('modal-contributions');
+      const modalStack = document.getElementById('modal-stack');
+      const modalLinks = document.getElementById('modal-links');
+
+      let lastFocusedElement = null;
+
+      function openCaseStudy(key) {
+        const data = CASE_STUDIES[key];
+        if (!data) return;
+
+        lastFocusedElement = document.activeElement;
+
+        modalIndex.textContent = data.index;
+        modalCategory.textContent = data.category;
+        modalTitle.textContent = data.title;
+        modalOverview.textContent = data.overview;
+        modalDiagram.innerHTML = data.diagram;
+
+        modalDecisions.innerHTML = data.decisions
+          .map(
+            (item) =>
+              `<li class="flex items-start gap-2"><span class="text-accent font-mono mt-0.5">→</span><span>${item}</span></li>`
+          )
+          .join('');
+
+        modalContributions.innerHTML = data.contributions
+          .map(
+            (item) =>
+              `<li class="flex items-start gap-2"><span class="text-zinc-400 font-mono mt-0.5">—</span><span>${item}</span></li>`
+          )
+          .join('');
+
+        modalStack.innerHTML = data.stack
+          .map(
+            (tech) =>
+              `<span class="font-mono text-[11px] px-2.5 py-1 rounded bg-canvas border border-border text-ink">${tech}</span>`
+          )
+          .join('');
+
+        modalLinks.innerHTML = data.links
+          .map((link) => {
+            const cls = link.primary
+              ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-ink text-white text-xs font-medium hover:bg-zinc-800 transition-colors'
+              : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-border bg-white text-ink text-xs font-medium hover:border-zinc-400 hover:bg-zinc-50 transition-colors';
+            return `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="${cls}"><span>${link.label}</span><span aria-hidden="true">↗</span></a>`;
+          })
+          .join('');
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      }
+
+      function closeCaseStudy() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-project]').forEach((card) => {
+        card.addEventListener('click', () => openCaseStudy(card.getAttribute('data-project')));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCaseStudy(card.getAttribute('data-project'));
+          }
         });
-    }, { threshold: 0.1 });
+      });
 
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
+      modalCloseBtn.addEventListener('click', closeCaseStudy);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCaseStudy();
+      });
 
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (modal.classList.contains('open')) closeCaseStudy();
+          closeMobileMenu();
+        }
+      });
+
+      /* ---------------------------------------------------------
+         3. Mobile Navigation Drawer
+         --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          closeMobileMenu();
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      /* ---------------------------------------------------------
+         4. One-Click Email Copy (Clipboard API + Fallback)
+         --------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-label');
+      const copyIcon = document.getElementById('copy-icon');
+      const checkIcon = document.getElementById('check-icon');
+      const emailValue = 'abhishekchoubey312@gmail.com';
+      let copyTimeout = null;
+
+      function showCopiedState() {
+        copyLabel.textContent = 'Copied';
+        copyIcon.classList.add('hidden');
+        checkIcon.classList.remove('hidden');
+        copyEmailBtn.classList.remove('bg-ink', 'hover:bg-zinc-800');
+        copyEmailBtn.classList.add('bg-emerald-700', 'hover:bg-emerald-800');
+
+        clearTimeout(copyTimeout);
+        copyTimeout = setTimeout(() => {
+          copyLabel.textContent = 'Copy Email';
+          copyIcon.classList.remove('hidden');
+          checkIcon.classList.add('hidden');
+          copyEmailBtn.classList.remove('bg-emerald-700', 'hover:bg-emerald-800');
+          copyEmailBtn.classList.add('bg-ink', 'hover:bg-zinc-800');
+        }, 2200);
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+
+      copyEmailBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(emailValue);
+          } else {
+            fallbackCopy(emailValue);
+          }
+          showCopiedState();
+        } catch (err) {
+          try {
+            fallbackCopy(emailValue);
+            showCopiedState();
+          } catch (fallbackErr) {
+            copyLabel.textContent = 'Copy Failed';
+          }
+        }
+      });
+
+      /* ---------------------------------------------------------
+         5. Scroll Progress Bar, Scrollspy & Scroll-Reveal
+         --------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      window.addEventListener(
+        'scroll',
+        () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+          scrollProgress.style.transform = `scaleX(${ratio})`;
+        },
+        { passive: true }
+      );
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      const observedSections = ['about', 'experience', 'projects', 'internal', 'approach', 'skills', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+      );
+
+      observedSections.forEach((sec) => spyObserver.observe(sec));
+
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+    })();
+  </script>
 </body>
 </html>
