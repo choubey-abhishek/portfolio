@@ -1,102 +1,38 @@
-# Abhishek Choubey – Software Engineer Portfolio
+# Abhishek Choubey — Engineering Portfolio
 
-A modern, responsive, and performance-optimized personal portfolio website showcasing my skills, projects, and achievements as a Software Engineer with a focus on backend and full-stack development.
+A minimalist, single-file software engineering portfolio focused on **Data & AI Engineering**, **Distributed Backend Systems**, and **Cloud-Native Architectures**.
 
-Live Demo:
-GitHub Profile:choubey-abhishek.github.io/portfolio
-
----
-
-## About the Project
-
-This portfolio is a single-page web application built using HTML, CSS, and JavaScript. It is designed to present my technical background, engineering projects, and competitive programming experience in a clear and professional manner.
-
-The website emphasizes performance, accessibility, clean design, and maintainable code, making it suitable for technical recruiters and hiring managers.
+**Live Site:** [Add your deployed Vercel or GitHub Pages URL]
 
 ---
 
-## Features
+## Overview
 
-- Dark and light mode toggle  
-- Fully responsive layout for mobile, tablet, and desktop  
-- Smooth scrolling with active navigation highlighting  
-- Project filtering by category (Backend, Full-Stack, JavaScript)  
-- Animated counters for achievements  
-- Lazy loading for images and media  
-- Interactive chatbot assistant  
-- Scroll progress indicator  
-- Modern UI with glassmorphism and subtle animations  
-- Reduced motion support for accessibility
+Built as a lightweight, zero-dependency web application (`index.html`) designed for fast loading, clean readability, and quick recruiter scanning.
+
+### Key Features
+- **Obsidian Dark & Light Themes:** Smooth theme toggle with persisted user preference.
+- **Interactive Architecture Modals:** Clickable case-study previews with custom inline SVG architecture diagrams for featured projects.
+- **Filterable Skills Matrix:** Categorized technical expertise across Data Engineering, Generative AI, Backend Systems, and Cloud Infrastructure.
+- **Zero Build Overhead:** Pure HTML5, CSS3, and Vanilla JavaScript—no external frameworks or bundler required.
+- **One-Click Contact:** Quick email copy functionality alongside direct profile links.
 
 ---
 
-## Tech Stack
+## Featured Projects Highlighted
 
-### Frontend
-- HTML5  
-- CSS3 (custom properties, animations, responsive design)  
-- JavaScript (Vanilla)
-
-### Backend Concepts Demonstrated
-- RESTful API design  
-- Authentication and authorization (JWT-based, project-level)  
-- Caching and performance optimization  
-- System design fundamentals
-
-### Tools and Practices
-- Git and GitHub  
-- Visual Studio Code  
-- Postman  
-- Performance optimization techniques  
-- Clean code and modular structure  
+| Project | Focus Area | Links |
+|---|---|---|
+| **RetailPulse** *(In Development)* | Cloud Data Engineering · BigQuery · BigQuery ML · FastAPI | [GitHub](https://github.com/choubey-abhishek/Cloud-Based-Retail-Sales-Intelligence-Platform) |
+| **Frontdoor** | Distributed Backend · Java · Spring Boot · PostgreSQL · Redis · Docker | [GitHub](https://github.com/choubey-abhishek/Frontdoor) · [Live](https://frontdoorshop.vercel.app/) |
+| **ELVORA** | Full-Stack Engineering · Next.js · TypeScript · Supabase · PostgreSQL RLS | [GitHub](https://github.com/choubey-abhishek/ELVORA) · [Live](https://elvora-neon.vercel.app/) |
 
 ---
 
-## Website Sections
+## Running Locally
 
-### Hero
-- Introduction and professional summary  
-- Call-to-action links  
-- Key statistics highlighting experience  
+No installation or build steps are needed:
 
-### About
-- Educational background  
-- Engineering interests  
-- Career objectives  
-
-### Skills
-- Programming languages  
-- Backend and web development  
-- Core computer science fundamentals  
-- Development tools and best practices  
-
-### Projects
-Highlighted projects include:
-- Scalable URL Shortener Service (Node.js, MongoDB)  
-- Real-Time Typing Speed Tester  
-- Full-Stack Educational Platform (MERN)
-
-Each project includes a description, technology stack, and repository or live demo links.
-
-### Competitive Programming and Achievements
-- Solved 300+ algorithmic problems on LeetCode (Java-focused)  
-- Strong understanding of data structures and algorithms  
-- HackerRank Python (Basic) certification  
-- Regular practice of Google-tagged problems  
-
-### Chatbot Assistant
-An embedded chatbot that provides information about skills, projects, education, competitive programming, and contact details.
-
----
-
-## Project Structure
-
-```text
-├── index.html
-├── assets/
-│   ├── images/
-│   ├── videos/
-│   └── certificates/
-├── resume/
-│   └── Abhishek_Choubey_Software_Engineer_Resume.pdf
-└── README.md
+```bash
+git clone [https://github.com/choubey-abhishek/](https://github.com/choubey-abhishek/)<your-portfolio-repo>.git
+cd <your-portfolio-repo>
