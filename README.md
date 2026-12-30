@@ -2,7 +2,7 @@
 
 A minimalist, single-file software engineering portfolio focused on **Data & AI Engineering**, **Distributed Backend Systems**, and **Cloud-Native Architectures**.
 
-**Live Site:** [Add your deployed Vercel or GitHub Pages URL]
+**Portfolio:** [https://choubey-abhishek.github.io/portfolio/]
 
 ---
 
