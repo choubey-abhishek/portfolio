@@ -28,11 +28,3 @@ Built as a lightweight, zero-dependency web application (`index.html`) designed 
 | **ELVORA** | Full-Stack Engineering · Next.js · TypeScript · Supabase · PostgreSQL RLS | [GitHub](https://github.com/choubey-abhishek/ELVORA) · [Live](https://elvora-neon.vercel.app/) |
 
 ---
-
-## Running Locally
-
-No installation or build steps are needed:
-
-```bash
-git clone [https://github.com/choubey-abhishek/](https://github.com/choubey-abhishek/)<your-portfolio-repo>.git
-cd <your-portfolio-repo>
